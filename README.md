@@ -21,6 +21,15 @@ npm run images    # regenerate responsive WebP/AVIF from assets-src/*.png
 | Security + cache headers, redirects | `vercel.json` |
 | Source images (not deployed) | `assets-src/` |
 
+## Design decisions
+
+- Prerender case studies at build time to serve readable HTML from a static deployment. The build uses [the server entry](src/entry-server.tsx) and [the prerender script](scripts/prerender.mjs).
+- Generate responsive WebP and AVIF assets ahead of deployment. [The image script](scripts/optimize-images.mjs) keeps the original screenshots separate from the deployable assets.
+
+## Testing
+
+Run `npm ci`, `npx playwright install chromium`, then `npm test`. The npm test script runs linting, a production build, output checks and the [Playwright suites](tests). The suites cover navigation, case studies, contact, server output and accessibility.
+
 ## Adding a project
 
 1. Drop a 1440×1000 PNG screenshot in `assets-src/projects/<slug>.png`.
